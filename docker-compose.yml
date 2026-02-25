@@ -1,0 +1,52 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: opensign-mongo
+    volumes:
+      - data-volume:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - app-network
+
+  server:
+    build:
+      context: .
+      dockerfile: apps/OpenSignServer/Dockerhubfile
+    container_name: opensign-server
+    depends_on:
+      - mongo
+    env_file:
+      - ./opensign.env
+    environment:
+      - NODE_ENV=development
+      - PORT=8080
+    volumes:
+      - opensign-files:/usr/src/app/files
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+
+  client:
+    build:
+      context: .
+      dockerfile: apps/OpenSign/Dockerhubfile
+    container_name: opensign-client
+    depends_on:
+      - server
+    env_file:
+      - ./opensign.env
+    ports:
+      # Frontend must be reachable on http://localhost:3001
+      - "3001:3000"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  data-volume:
+  opensign-files:

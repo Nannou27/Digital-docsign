@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="opensigncss">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Internal document signing and approval system" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <!-- <link rel="apple-touch-icon" href="/logo192.png" /> -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous" />
+  <title>Digital-Sign</title>
+</head>
+
+<body>
+  <noscript>
+    <div style="padding:16px;font-family:system-ui;color:#0f172a">
+      Digital-Sign requires JavaScript to run.
+    </div>
+  </noscript>
+  <div id="root" style="touch-action:pan-x pan-y;">
+    <div style="padding:24px;font-family:system-ui;color:#0f172a">
+      Loading Digital-Sign…
+    </div>
+  </div>
+  <script>
+    (function () {
+      function escapeHtml(s) {
+        return String(s).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      function showBootError(title, err) {
+        try {
+          window.__DS_BOOT_FAILED = true;
+          var root = document.getElementById("root");
+          if (!root) return;
+          var msg =
+            (err && (err.stack || err.message)) ||
+            (typeof err === "string" ? err : JSON.stringify(err, null, 2));
+          root.innerHTML =
+            '<div style="padding:24px;font-family:ui-monospace,Menlo,monospace">' +
+            '<div style="font-weight:800;margin-bottom:8px">' +
+            escapeHtml(title) +
+            "</div>" +
+            '<pre style="white-space:pre-wrap;background:#0b1220;color:#e5e7eb;padding:16px;border-radius:8px;overflow:auto">' +
+            escapeHtml(msg) +
+            "</pre>" +
+            '<div style="margin-top:12px;color:#475569;font-size:12px">Copy/paste this error into chat.</div>' +
+            "</div>";
+        } catch (_) {}
+      }
+      // expose for module bootstrap
+      window.__DS_SHOW_BOOT_ERROR = showBootError;
+      window.addEventListener("error", function (e) {
+        showBootError("Frontend crash (window.error)", e.error || e.message);
+      });
+      window.addEventListener("unhandledrejection", function (e) {
+        showBootError("Frontend crash (unhandledrejection)", e.reason);
+      });
+      // If the app doesn't mount shortly after load, show a hint.
+      setTimeout(function () {
+        if (!window.__DS_APP_MOUNTED && !window.__DS_BOOT_FAILED) {
+          showBootError(
+            "Frontend did not mount",
+            "The HTML loaded, but the React app did not start. Open DevTools → Console and Network, then paste the first red error and confirm /src/index.jsx and /@vite/client are 200."
+          );
+        }
+      }, 4000);
+    })();
+  </script>
+  <script type="module">
+    import("/src/index.jsx").catch((err) => {
+      if (window.__DS_SHOW_BOOT_ERROR) {
+        window.__DS_SHOW_BOOT_ERROR("Frontend failed to start", err);
+      } else {
+        const root = document.getElementById("root");
+        if (root) root.textContent = "Frontend failed to start. Open DevTools → Console.";
+      }
+    });
+  </script>
+</body>
+
+</html>

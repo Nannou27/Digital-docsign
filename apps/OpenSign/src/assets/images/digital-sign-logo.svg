@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180" role="img" aria-label="Digital-Sign">
+  <defs>
+    <linearGradient id="dsAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="180" fill="transparent"/>
+  <g transform="translate(18,22)">
+    <rect x="0" y="0" width="136" height="136" rx="28" fill="url(#dsAccent)"/>
+    <path d="M44 98V38h30c19 0 32 11.8 32 30s-13 30-32 30H44zm20-15h10c9.1 0 14.5-5 14.5-15s-5.4-15-14.5-15H64v30z" fill="#fff"/>
+  </g>
+  <g fill="#0f172a" transform="translate(178,52)">
+    <text x="0" y="56" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="700">
+      Digital-Sign
+    </text>
+    <text x="0" y="98" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" opacity="0.7">
+      Internal Document Signing
+    </text>
+  </g>
+</svg>
+
+
+
+
